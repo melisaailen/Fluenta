@@ -1216,8 +1216,101 @@ body{overflow-x:clip}
 :root[data-theme="dark"]{--sil-sh:rgba(0,0,0,.55)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sil-sh:rgba(0,0,0,.55)}}
 
+/* ===== celular: organización propia (<=640px) ===== */
+.f-toggle,.m-more{display:none}
+/* se activa por dispositivo detectado (html[data-device="phone"]) */
+html[data-device="phone"] .topbar{position:sticky;top:0;flex-wrap:nowrap;gap:10px;margin:0 -8px;padding:8px 14px;border-radius:0 0 14px 14px;-webkit-backdrop-filter:none;backdrop-filter:none;transform:none;filter:none}
+html[data-device="phone"] .topbar .brand{flex:1 1 auto;min-width:0;min-height:44px}
+html[data-device="phone"] .topbar .icon-btn,html[data-device="phone"] .topbar .theme-btn{flex:none;min-width:44px;min-height:44px;margin-left:auto}
+html[data-device="phone"] .nav{position:fixed;left:0;right:0;bottom:0;z-index:60;order:0;flex:none;display:grid;grid-template-columns:repeat(4,minmax(min-content,1fr));gap:0;margin:0;padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px));background:var(--bar);border-radius:18px 18px 0 0;box-shadow:0 -14px 30px -16px rgba(0,0,0,.45);overflow:visible;justify-content:stretch}
+html[data-device="phone"] .topbar .nav-a{flex-direction:column;justify-content:center;align-items:center;gap:4px;min-width:min-content;min-height:56px;padding:8px 2px 6px;border-radius:14px;font-size:clamp(.62rem,2.9vw,.72rem);letter-spacing:-.01em;line-height:1.1;text-align:center}
+html[data-device="phone"] .topbar .nav-a span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+html[data-device="phone"] .topbar .nav-a .ic{width:22px;height:22px}
+html[data-device="phone"] .page{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+html[data-device="phone"] .toast{bottom:calc(env(safe-area-inset-bottom,0px) + 88px)}
+html[data-device="phone"] .av-hero{display:flex;flex-direction:column}
+html[data-device="phone"] .av-copy{order:1;padding:26px 20px 22px}
+html[data-device="phone"] .av-media{order:2;flex:none;min-height:0;height:300px;border-top-right-radius:0}
+html[data-device="phone"] .av-strip{order:3}
+html[data-device="phone"] .hero-cta{display:grid;grid-template-columns:1fr;grid-auto-flow:row;gap:10px;justify-self:stretch;width:100%}
+html[data-device="phone"] .hero-cta .btn,html[data-device="phone"] .av-copy .btn{width:100%;max-width:100%;min-height:48px;justify-content:center;white-space:normal;text-align:center}
+html[data-device="phone"] .band{padding-inline:0}
+html[data-device="phone"] .band .sugg{padding-inline:0;gap:16px}
+html[data-device="phone"] .lcard .l-top{flex-wrap:wrap;row-gap:6px}
+html[data-device="phone"] .lcard .l-meta{flex-wrap:wrap;row-gap:4px}
+html[data-device="phone"] .lcard .l-cat{white-space:normal;overflow:visible;text-overflow:clip}
+html[data-device="phone"] .lcard .l-foot{flex-wrap:wrap;row-gap:6px}
+html[data-device="phone"] .lcard .l-foot .muted{flex:1 1 55%;min-width:0}
+html[data-device="phone"] .q-sel,html[data-device="phone"] .s-mid select,html[data-device="phone"] .chip,html[data-device="phone"] .sub-a{min-height:44px}
+html[data-device="phone"] .chip{min-width:44px}
+html[data-device="phone"] .fpanel>.fgroup{display:none}
+html[data-device="phone"] .fpanel.f-open>.fgroup{display:block}
+html[data-device="phone"] .f-toggle{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin:4px 0 2px;border:1px solid var(--edge);border-radius:12px;background:var(--surface-2);color:var(--ink);font-weight:700;font-size:.9rem;cursor:pointer}
+html[data-device="phone"] .f-toggle::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+html[data-device="phone"] .f-toggle[aria-expanded="true"]::after{transform:rotate(-135deg) translateY(-2px)}
+html[data-device="phone"] .f-n{font-style:normal;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:.75rem;display:inline-flex;align-items:center;justify-content:center}
+html[data-device="phone"] .fpanel .fhead{flex-wrap:wrap;row-gap:8px;justify-content:space-between}
+html[data-device="phone"] .fpanel .fhead .searchbar{flex:1 1 100%;min-width:100%}
+html[data-device="phone"] .path .path-can,html[data-device="phone"] .path .path-steps{display:none}
+html[data-device="phone"] .path.open .path-can{display:block}
+html[data-device="phone"] .path.open .path-steps{display:flex}
+html[data-device="phone"] .m-more{display:flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:var(--accent);font-weight:700;font-size:.92rem;cursor:pointer;text-align:left}
+html[data-device="phone"] .m-more::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+html[data-device="phone"] .m-more[aria-expanded="true"]::after{transform:rotate(-135deg) translateY(-2px)}
+html[data-device="phone"] .path{gap:8px}
+html[data-device="phone"] .av-info:not(.open) .ai-more{display:none}
+html[data-device="phone"] .ai-left .m-more.on-light{color:#1F3D32}
+html[data-device="phone"] .g-row{padding:10px 14px}
+html[data-device="phone"] .g-top{flex-wrap:nowrap;gap:8px}
+html[data-device="phone"] .g-main{flex:1 1 auto}
+html[data-device="phone"] .exl li>div:first-child{flex-wrap:nowrap;justify-content:space-between;align-items:flex-start;gap:8px}
+html[data-device="phone"] .exl .icon-btn,html[data-device="phone"] .ex .icon-btn{flex:none;margin-left:auto}
+html[data-device="phone"] .ctable{overflow:visible;box-shadow:none;border-radius:0}
+html[data-device="phone"] .ctable table{min-width:0;display:block}
+html[data-device="phone"] .ctable thead{display:none}
+html[data-device="phone"] .ctable tbody{display:flex;flex-direction:column;gap:8px}
+html[data-device="phone"] .ctable tr{display:block;padding:10px 14px;border-radius:12px;background:var(--surface-2);box-shadow:0 0 0 1px var(--edge)}
+html[data-device="phone"] .ctable td{display:grid;grid-template-columns:minmax(5.5em,32%) 1fr;gap:10px;padding:4px 0;border:0}
+html[data-device="phone"] .ctable td::before{content:attr(data-label);font-family:var(--px);font-weight:700;font-size:.78rem;letter-spacing:.03em;color:var(--ink-2)}
+html[data-device="phone"] .swipe-wrap{position:relative}
+html[data-device="phone"] .swipe-wrap::after{content:"";position:absolute;right:0;top:0;bottom:22px;width:34px;background:linear-gradient(90deg,transparent,var(--surface));pointer-events:none}
+html[data-device="phone"] .fp-tabs .chips.grid{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:2px 2px 8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;justify-content:flex-start}
+html[data-device="phone"] .fp-tabs .chips.grid .chip{flex:none;white-space:nowrap;scroll-snap-align:start}
+html[data-device="phone"] .swipe-hint{display:block;margin-top:2px;font-size:.78rem;color:var(--ink-2);text-align:right}
+html[data-device="phone"] .tools-grid{grid-template-columns:1fr;gap:10px}
+html[data-device="phone"] .tool-card{display:grid;grid-template-columns:46px 1fr 30px;grid-template-areas:"ic t chev" "ic d chev";column-gap:14px;row-gap:2px;align-items:center;min-height:72px;padding:12px 14px}
+html[data-device="phone"] .tool-card .tc-ic{grid-area:ic;align-self:center}
+html[data-device="phone"] .tool-card .tc-t{grid-area:t;align-self:end}
+html[data-device="phone"] .tool-card .tc-d{grid-area:d;align-self:start;flex:none;font-size:.84rem;line-height:1.35}
+html[data-device="phone"] .tool-card .tc-foot{grid-area:chev;margin:0;justify-self:end}
+html[data-device="phone"] .tool-card .tc-foot>span:first-child{display:none}
+html:not([data-device="phone"]) .swipe-hint{display:none}
+
 </style>
 <div id="app"></div>
+<script>
+/* Detección del dispositivo: phone | tablet | desktop (+ entrada táctil o mouse) */
+(function(){
+ var root=document.documentElement;
+ function detect(){
+  var ua=navigator.userAgent||'',uad=navigator.userAgentData;
+  var coarse=false,noHover=false;
+  try{coarse=matchMedia('(pointer:coarse)').matches;noHover=matchMedia('(hover:none)').matches}catch(e){}
+  var short=Math.min(screen.width||9999,screen.height||9999);
+  var w=Math.min(window.innerWidth||9999,document.documentElement.clientWidth||9999);
+  var mobUA=(uad&&uad.mobile===true)||/Android.+Mobile|iPhone|iPod|Windows Phone|Mobile Safari|Opera Mini|IEMobile/i.test(ua);
+  var tabUA=/iPad|Tablet|Android(?!.*Mobile)/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+  var d='desktop';
+  if(w<=640||(mobUA&&!tabUA)||(coarse&&noHover&&short<=600))d='phone';
+  else if(tabUA||(coarse&&noHover&&short<=1100)||w<=980&&coarse)d='tablet';
+  root.setAttribute('data-device',d);
+  root.setAttribute('data-input',(coarse||noHover)?'touch':'mouse');
+ }
+ detect();
+ window.addEventListener('resize',detect,{passive:true});
+ window.addEventListener('orientationchange',detect);
+})();
+</script>
 <script>
 /* Glosario: [inglés, español (uso en Argentina), explicación, ejemplo EN, ejemplo ES, nivel, [otras formas aceptadas]] */
 const GCATS=[
@@ -4393,6 +4486,7 @@ function sectionOf(hs){
 }
 let CURSUB=null;
 const fgroup=(lbl,node)=>h('div',{class:'fgroup'},h('span',{class:'label'},lbl),node);
+const fbtn=(filt,n)=>{const o=filt.classList.contains('f-open');const b=h('button',{type:'button',class:'f-toggle','aria-expanded':o?'true':'false',onclick:()=>{const x=filt.classList.toggle('f-open');b.setAttribute('aria-expanded',x?'true':'false');b.firstChild.textContent=x?'Ocultar filtros':'Filtros'}},h('span',null,o?'Ocultar filtros':'Filtros'),n?h('i',{class:'f-n'},String(n)):null);return b};
 const lvChip=(l,on,fn)=>{const c=chip(l==='all'?'Todos los niveles':LVNAME[l],on,fn);if(l!=='all')c.classList.add('lcf-'+l);return c};
 function subnavEl(sec,tab){
  return h('nav',{class:'subnav','aria-label':'Apartados'},SUBTABS[sec].map(([k,t])=>h('a',{href:'#'+k,class:'sub-a'+(k===tab?' on':''),'aria-current':k===tab?'page':null},t)));
@@ -4540,8 +4634,11 @@ function viewInicio(){
    h('div',{class:'ai-left'},
     h('h2',{class:'h2 ai-t'},'Fluenta es un punto de partida'),
     h('p',null,'Es un espacio pensado para quienes trabajan en el sector de Recursos Humanos y para quienes están comenzando a estudiar inglés con el objetivo de desempeñarse en esta área. Ofrece vocabulario, práctica y herramientas útiles para la tarea cotidiana.'),
+    h('div',{class:'ai-more'},
     h('p',null,h('b',null,'No reemplaza'),' las clases con profesionales ni con instituciones de reconocido prestigio: es un complemento para afianzar lo que ya sabés y construir nuevos conocimientos.'),
-    h('div',{class:'note info'},h('b',{class:'n-t'},'Una aclaración útil'),'Las equivalencias de términos están pensadas para Argentina. Los aspectos legales (licencias, preaviso, indemnizaciones) pueden cambiar: consultá siempre la normativa vigente.')),
+    h('div',{class:'note info'},h('b',{class:'n-t'},'Una aclaración útil'),'Las equivalencias de términos están pensadas para Argentina. Los aspectos legales (licencias, preaviso, indemnizaciones) pueden cambiar: consultá siempre la normativa vigente.')
+    ),
+    h('button',{type:'button',class:'m-more on-light','aria-expanded':'false',onclick:e=>{const b=e.currentTarget,o=b.closest('.av-info').classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.firstChild.textContent=o?'Ver menos':'Leer más'}},h('span',null,'Leer más'))),
    h('div',{class:'ai-right'},
     h('div',{class:'ai-art','aria-hidden':'true',html:skylineArt()}),
     h('div',{class:'ai-data'},h('span',{class:'ai-h'},'En Fluenta encontrás:'),
@@ -4595,6 +4692,7 @@ function routesSection(){
   h('div',{class:'paths'},ROUTES.map((r,i)=>h('article',{class:'card path'},
    h('div',{class:'path-top'},h('span',{class:'path-n'},'Ruta '+(i+1)),h('div',{class:'row'},r.lv.map(lvlBadge))),
    h('h3',{class:'path-t'},r.t),
+   h('button',{type:'button',class:'m-more','aria-expanded':'false',onclick:e=>{const b=e.currentTarget,o=b.closest('.path').classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.firstChild.textContent=o?'Ocultar detalle':'Ver qué incluye'}},h('span',null,'Ver qué incluye')),
    h('div',{class:'path-can'},h('span',{class:'label'},'Al terminar vas a poder'),
     h('ul',{class:'can'},r.can.map(c=>h('li',null,icon('check'),h('span',null,c))))),
    h('div',{class:'path-steps'},r.steps.map(([t,fn],j)=>h('button',{type:'button',class:'step',onclick:fn},h('b',null,String(j+1)),t))),
@@ -4623,6 +4721,7 @@ function viewEntrevistas(){
  const filt=h('div',{class:'card fpanel'});
  const drawF=()=>{filt.replaceChildren(
   h('div',{class:'row sp fhead'},h('span',{class:'label'},'Filtrar las preguntas'),cnt),
+  fbtn(filt,(IVF.cat!=='all'?1:0)+(IVF.lvl!=='all'?1:0)),
   fgroup('Categoría',h('div',{class:'chips grid'},chip('Todas',IVF.cat==='all',()=>{IVF.cat='all';drawF();draw()}),ICATS.map(c=>chip(c.n,IVF.cat===c.k,()=>{IVF.cat=IVF.cat===c.k?'all':c.k;drawF();draw()})))),
   fgroup('Nivel',h('div',{class:'chips grid lv'},['all',...LVLS].map(l=>lvChip(l,IVF.lvl===l,()=>{IVF.lvl=(IVF.lvl===l&&l!=='all')?'all':l;drawF();draw()})))))};
  drawF();draw();
@@ -4708,6 +4807,7 @@ function viewGlosario(){
  const filt=h('div',{class:'card fpanel'});
  const drawF=()=>filt.replaceChildren(
   h('div',{class:'row sp fhead'},h('div',{class:'searchbar'},icon('search'),inp),cnt),
+  fbtn(filt,(GF.cat!=='all'?1:0)+(GF.lvl!=='all'?1:0)),
   fgroup('Área',h('div',{class:'chips grid'},chip('Todas las áreas',GF.cat==='all',()=>{GF.cat='all';GF.limit=30;drawF();draw()}),GCATS.map(c=>chip(c.n,GF.cat===c.k,()=>{GF.cat=GF.cat===c.k?'all':c.k;GF.limit=30;drawF();draw()})))),
   fgroup('Nivel',h('div',{class:'chips grid lv'},['all',...LVLS].map(l=>lvChip(l,GF.lvl===l,()=>{GF.lvl=(GF.lvl===l&&l!=='all')?'all':l;GF.limit=30;drawF();draw()}))))
  );
@@ -4738,8 +4838,8 @@ function viewFrases(){
  main.replaceChildren(
   pageHead('Expresiones','Frases para cada situación',PH.length+' frases listas para usar en entrevistas, correos, devoluciones y reuniones. Escuchalas y repetilas en voz alta.',
    [pbtn]),
-  h('div',{class:'card fpanel'},h('div',{class:'row sp fhead'},h('span',{class:'label'},'Elegí una situación'),h('span',{class:'muted'},PCATS.length+' situaciones')),tabs,
-   fgroup('Nivel',lvs)),list);
+  (()=>{const fp=h('div',{class:'card fpanel fp-tabs'});const lb=h('button',{type:'button',class:'f-toggle','aria-expanded':'false',onclick:()=>{const x=fp.classList.toggle('f-open');lb.setAttribute('aria-expanded',x?'true':'false');lb.firstChild.textContent=x?'Ocultar nivel':'Filtrar por nivel'}},h('span',null,'Filtrar por nivel'));
+   fp.append(h('div',{class:'row sp fhead'},h('span',{class:'label'},'Elegí una situación'),h('span',{class:'muted'},PCATS.length+' situaciones')),h('div',{class:'swipe-wrap'},tabs,h('span',{class:'swipe-hint','aria-hidden':'true'},'Deslizá para ver más ›')),lb,fgroup('Nivel',lvs));return fp})(),list);
 }
 
 
@@ -4770,7 +4870,7 @@ function viewTeoria(){
 function blockEl(b){
  const exList=items=>h('ul',{class:'exl'},items.map(([en,es])=>h('li',null,h('div',null,h('span',null,en),listenBtn(en)),h('div',{class:'muted'},es))));
  if(b.k==='rule')return h('section',{class:'card blk'},h('h2',{class:'h2'},b.h),h('p',{class:'p'},rich(b.t)),b.ex?exList(b.ex):null);
- if(b.k==='table')return h('section',{class:'card blk'},h('h2',{class:'h2'},b.h),h('div',{class:'ctable'},h('table',null,h('thead',null,h('tr',null,b.head.map(x=>h('th',null,x)))),h('tbody',null,b.rows.map(r=>h('tr',null,r.map(c=>h('td',null,c))))))));
+ if(b.k==='table')return h('section',{class:'card blk'},h('h2',{class:'h2'},b.h),h('div',{class:'ctable'},h('table',null,h('thead',null,h('tr',null,b.head.map(x=>h('th',null,x)))),h('tbody',null,b.rows.map(r=>h('tr',null,r.map((c,i)=>h('td',{'data-label':b.head[i]||''},c))))))));
  if(b.k==='note')return h('div',{class:'note '+(b.type||'info')},h('b',{class:'n-t'},b.h),h('span',null,rich(b.t)));
  if(b.k==='wrong')return h('section',{class:'card blk'},h('h2',{class:'h2'},b.h),h('ul',{class:'wl'},b.items.map(([mal,bien,why])=>h('li',null,h('div',null,h('span',{class:'w-bad'},mal)),h('div',null,'Mejor: ',h('span',{class:'w-ok'},bien)),h('div',{class:'w-why'},why)))));
  if(b.k==='phr')return h('section',{class:'card blk'},h('h2',{class:'h2'},b.h),exList(b.items));
